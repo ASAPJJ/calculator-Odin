@@ -1,0 +1,47 @@
+.calculadora{
+    max-width: 45%;
+    margin: 0 auto;
+    background-color: #f3efe7;
+    border-radius: 18px;
+    padding: 20px;
+}
+.pantalla{
+    text-align:right;
+    font-size: 2rem;
+    padding: 5px;
+    min-height: 60px;
+    background-color: #263a31;
+    color:whitesmoke;
+    border-radius: 21px;
+}
+.teclado{
+    display: grid;
+    grid-template-columns:repeat(4,1fr);
+    gap: 8px;
+    padding: 10px;
+
+}
+button{
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    height: 56px;
+    font-size: 1.25rem;
+    color: #263a31;
+    background-color: #fffbf2;
+}
+.operador{
+    background-color: #dbe5da;
+}
+.limpiar{
+    background-color: #e8e1d5
+}
+.igual{
+    background-color: #fd9560;
+}
+.cero{
+    grid-column:span 2;
+}
+.limpiar{
+    grid-column:span 3;
+}
