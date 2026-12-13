@@ -27,3 +27,17 @@ const operate = function(operador,a,b){
             return alert("Operador Invalido!");
     }
 }
+
+const teclado = document.querySelector(".teclado");
+const pantalla = document.querySelector(".pantalla");
+
+let numeroActual = "";
+
+teclado.addEventListener("click", (e)=>{
+    if(!e.target.matches("button"))return;
+
+    if(e.target.matches(".digito")){
+        numeroActual += e.target.value
+        pantalla.textContent=numeroActual;
+    }
+});
