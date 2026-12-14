@@ -1,3 +1,15 @@
+let numeroActual = "";
+let valorA="";
+let operador = "";
+let hayResultado = false;
+const teclado = document.querySelector(".teclado");
+const pantalla = document.querySelector(".pantalla");
+
+const actualizarPantalla = function(){
+    pantalla.textContent = `${valorA} ${operador} ${numeroActual}`.trim() || "0";}
+
+actualizarPantalla();
+
 const add = function(a,b) {
 	return a + b;
 };
@@ -24,21 +36,10 @@ const operate = function(operador,a,b){
         case '/':
             return divide(a,b)   
         default:
-            return alert("Operador Invalido!");
+            return  pantalla.textContent = "operador invalido"
     }
 }
-const teclado = document.querySelector(".teclado");
-const pantalla = document.querySelector(".pantalla");
 
-const actualizarPantalla = function(){
-    pantalla.textContent = `${valorA} ${operador} ${numeroActual}`.trim() || "0";}
-
-let numeroActual = "";
-let valorA="";
-let operador = "";
-let hayResultado = false;
-
-actualizarPantalla();
 
 teclado.addEventListener("click", (e)=>{
     if(!e.target.matches("button"))return;
@@ -46,10 +47,9 @@ teclado.addEventListener("click", (e)=>{
         if(e.target.matches(".digito")){
             if(hayResultado){
                 numeroActual = "";
-                hayResultado = false;
-            }
-                numeroActual += e.target.value
-                actualizarPantalla()
+                hayResultado = false;}
+            numeroActual += e.target.value
+            actualizarPantalla()
         }else if(e.target.matches(".operador")){
             hayResultado = false;
             valorA = numeroActual;
@@ -57,10 +57,27 @@ teclado.addEventListener("click", (e)=>{
             operador = e.target.value;
             actualizarPantalla()
         }else if(e.target.matches(".igual")){
+            if(valorA !=="" && operador && numeroActual ===""){
+                numeroActual = valorA;
+                valorA="" 
+                operador="" 
+                hayResultado = true;
+                actualizarPantalla()
+                return;
+            }
+            if(valorA=== "" || operador === "" || numeroActual=== ""){
+                hayResultado = true;
+                return;
+            }
             hayResultado = true;
             numeroActual=operate(operador,Number(valorA),Number(numeroActual));
             valorA ="";
             operador="";
             actualizarPantalla()
-        }
-});
+        } else if(e.target.matches(".limpiar")){
+            numeroActual = "";
+            valorA="";
+            operador = "";
+            hayResultado = false;
+            actualizarPantalla()
+        }});
