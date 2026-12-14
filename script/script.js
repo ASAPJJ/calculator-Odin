@@ -19,7 +19,7 @@ const operate = function(operador,a,b){
             return add(a,b)
         case '-':
             return subtract(a,b)
-        case '*':
+        case 'x':
             return multiply(a,b)
         case '/':
             return divide(a,b)   
@@ -27,17 +27,40 @@ const operate = function(operador,a,b){
             return alert("Operador Invalido!");
     }
 }
-
 const teclado = document.querySelector(".teclado");
 const pantalla = document.querySelector(".pantalla");
 
+const actualizarPantalla = function(){
+    pantalla.textContent = `${valorA} ${operador} ${numeroActual}`.trim() || "0";}
+
 let numeroActual = "";
+let valorA="";
+let operador = "";
+let hayResultado = false;
+
+actualizarPantalla();
 
 teclado.addEventListener("click", (e)=>{
     if(!e.target.matches("button"))return;
 
-    if(e.target.matches(".digito")){
-        numeroActual += e.target.value
-        pantalla.textContent=numeroActual;
-    }
+        if(e.target.matches(".digito")){
+            if(hayResultado){
+                numeroActual = "";
+                hayResultado = false;
+            }
+                numeroActual += e.target.value
+                actualizarPantalla()
+        }else if(e.target.matches(".operador")){
+            hayResultado = false;
+            valorA = numeroActual;
+            numeroActual = "";
+            operador = e.target.value;
+            actualizarPantalla()
+        }else if(e.target.matches(".igual")){
+            hayResultado = true;
+            numeroActual=operate(operador,Number(valorA),Number(numeroActual));
+            valorA ="";
+            operador="";
+            actualizarPantalla()
+        }
 });
