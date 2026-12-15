@@ -2,6 +2,11 @@ let numeroActual = "";
 let valorA="";
 let operador = "";
 let hayResultado = false;
+
+
+const redondear = function(resultado){
+    return Number(resultado.toFixed(2));
+}
 const limpiarVar = function(){
     numeroActual = "";
     valorA="";
@@ -36,16 +41,16 @@ const divide = function(a, b){
 const operate = function(operador,a,b){
     switch (operador) {
         case '+':
-            return add(a,b)
-        case '-':
-            return subtract(a,b)
-        case 'x':
-            return multiply(a,b)
+             return redondear(add(a,b));
+        case '-': 
+            return redondear(subtract(a,b));
+            case 'x':
+            return redondear(multiply(a,b));
         case '/':
             if(b===0){
                return mensajeError;
             }
-            return divide(a,b);
+            return redondear(divide(a,b));
         default:
             return  pantalla.textContent = "operador invalido"
     }
