@@ -64,8 +64,10 @@ teclado.addEventListener("click", (e)=>{
                 numeroActual = "";
                 hayResultado = false;
             }
+            if(numeroActual.length<12){
             numeroActual += e.target.value
             actualizarPantalla()
+            }
         }else if(e.target.matches(".operador")){
             if(valorA==="" && numeroActual===""){
                 return;
