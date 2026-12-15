@@ -51,6 +51,11 @@ teclado.addEventListener("click", (e)=>{
             numeroActual += e.target.value
             actualizarPantalla()
         }else if(e.target.matches(".operador")){
+            if(valorA!== "" && operador && numeroActual){
+                numeroActual=operate(operador,Number(valorA),Number(numeroActual));
+                hayResultado = false;
+                actualizarPantalla()
+            }
             hayResultado = false;
             valorA = numeroActual;
             numeroActual = "";
@@ -62,13 +67,14 @@ teclado.addEventListener("click", (e)=>{
                 valorA="" 
                 operador="" 
                 hayResultado = true;
-                actualizarPantalla()
+
                 return;
             }
-            if(valorA=== "" || operador === "" || numeroActual=== ""){
+            if(valorA === "" || operador === "" || numeroActual=== ""){
                 hayResultado = true;
                 return;
             }
+
             hayResultado = true;
             numeroActual=operate(operador,Number(valorA),Number(numeroActual));
             valorA ="";
